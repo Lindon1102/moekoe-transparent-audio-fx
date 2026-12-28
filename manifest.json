@@ -1,0 +1,44 @@
+{
+  "manifest_version": 3,
+  "name": "MoeKoe 透明音效",
+  "version": "6.0.0",
+  "description": "10 段无损 EQ、空间立体声与轻量混响，实时切换，不降音量，无常驻失真。",
+  "plugin_id": "moekoe-transparent-audio-fx",
+  "minversion": "1.6.6",
+  "moekoe": true,
+  "author": {
+    "name": "Lindon1102"
+  },
+  "permissions": [
+    "storage",
+    "scripting"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "file:///*",
+        "http://*/*",
+        "https://*/*"
+      ],
+      "css": [
+        "fx.css"
+      ],
+      "js": [
+        "fx.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

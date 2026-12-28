@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>MoeKoe 透明音效</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      width: 280px;
+      padding: 18px;
+      font: 13px/1.6 "Microsoft YaHei", sans-serif;
+      color: #333;
+      background: #fff7fb;
+    }
+    h1 { margin: 0 0 6px; font-size: 16px; color: #ff5fa2; }
+    p { margin: 0 0 10px; }
+    .hint { color: #777; font-size: 12px; }
+    kbd {
+      display: inline-block;
+      padding: 1px 6px;
+      border: 1px solid #f3c9dc;
+      border-radius: 4px;
+      background: #fff;
+      font: 12px monospace;
+    }
+    button {
+      width: 100%;
+      padding: 8px 12px;
+      border: 0;
+      border-radius: 8px;
+      background: #ff69b4;
+      color: #fff;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    button:hover { background: #f255a3; }
+  </style>
+</head>
+<body>
+  <h1>MoeKoe 透明音效</h1>
+  <p>10 段 EQ、空间立体声与轻量混响，实时生效，不降音量。</p>
+  <p class="hint">打开面板快捷键：<kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>F</kbd></p>
+  <button id="open">打开音效面板</button>
+  <p class="hint" id="msg" style="margin-top:10px"></p>
+  <script>
+    document.getElementById('open').addEventListener('click', async () => {
+      const msg = document.getElementById('msg');
+      try {
+        const tabs = await chrome.tabs.query({});
+        const main = tabs.find(t => t.url && (t.url.startsWith('file:') || t.url.startsWith('http')));
+        if (!main) { msg.textContent = '请先打开 MoeKoe Music 主窗口'; return; }
+        await chrome.scripting.executeScript({
+          target: { tabId: main.id },
+          func: () => window.dispatchEvent(new CustomEvent('mkfx-open-panel'))
+        });
+        msg.textContent = '已打开，若未显示请重启应用';
+      } catch (e) {
+        msg.textContent = '请使用快捷键 Alt+Shift+F 打开面板';
+      }
+    });
+  </script>
+</body>
+</html>
