@@ -67,3 +67,9 @@
 ## 版本
 
 1.0.0
+
+## 开源协议
+
+Apache-2.0。详见 [LICENSE](LICENSE)。
+
+README 中的 3 张插画由 AI 生成，随本项目一并按 Apache-2.0 授权。
